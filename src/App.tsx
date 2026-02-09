@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { TextSizeProvider } from './context/TextSizeContext'
 import { MuiThemeWrapper } from './MuiThemeWrapper'
 import { Layout } from './components/layout/Layout'
 import { ProtectedRoute } from './components/ProtectedRoute'
@@ -21,6 +22,7 @@ import { CollectionView } from './pages/CollectionView'
 function App() {
   return (
     <ThemeProvider>
+      <TextSizeProvider>
       <MuiThemeWrapper>
         <AuthProvider>
           <BrowserRouter>
@@ -46,6 +48,7 @@ function App() {
         </BrowserRouter>
         </AuthProvider>
       </MuiThemeWrapper>
+      </TextSizeProvider>
     </ThemeProvider>
   )
 }

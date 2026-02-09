@@ -1,0 +1,18 @@
+.review-content {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #181a2a;
+  border-radius: 8px;
+  box-sizing: border-box;
+  border: 1.5px solid #333;
+  font-family: monospace;
+  font-size: 1.13rem;
+  line-height: 1.88;
+  color: #e0e0e0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  outline: none;
+}

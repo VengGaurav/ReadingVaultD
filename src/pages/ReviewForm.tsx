@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Box, Typography, TextField, Button, Grid, FormControl, InputLabel, Select, MenuItem, FormControlLabel, Checkbox, ToggleButtonGroup, ToggleButton } from '@mui/material'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import { useAlert } from '../context/AlertContext'
 import { suggestGenre, MOOD_OPTIONS, LIFE_PHASE_OPTIONS, SHELF_OPTIONS } from '../lib/utils'
 import { MarkdownEditor } from '../components/reviews/MarkdownEditor'
 import { StarRating } from '../components/reviews/StarRating'
@@ -46,6 +47,7 @@ export function ReviewForm() {
   const isNew = !id
   const navigate = useNavigate()
   const { user } = useAuth()
+  const { showAlert } = useAlert()
   const [loading, setLoading] = useState(!isNew)
   const [saving, setSaving] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -157,11 +159,12 @@ export function ReviewForm() {
       const { data, error } = await supabase.from('reviews').insert(insert).select('id').single()
       setSaving(false)
       if (error) {
-        console.error('Error creating review', error)
+        showAlert(error.message || 'Could not create review.', 'error')
         setSubmitError(error.message || 'Could not create review.')
         return
       }
       clearDraft()
+      showAlert('Review created successfully', 'success')
       navigate(`/reviews/${data.id}`)
     } else {
       const updatePayload: ReviewUpdate = {
@@ -182,9 +185,10 @@ export function ReviewForm() {
       const { error } = await supabase.from('reviews').update(updatePayload).eq('id', id!).eq('user_id', user.id)
       setSaving(false)
       if (error) {
-        console.error('Error updating review', error)
+        showAlert(error.message || 'Could not save review.', 'error')
         setSubmitError(error.message || 'Could not save review.')
       } else {
+        showAlert('Review updated successfully', 'success')
         navigate(`/reviews/${id}`)
       }
     }

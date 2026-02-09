@@ -13,7 +13,7 @@ export function StarRating({ value, onChange, readonly }: Props) {
           size="small"
           disabled={readonly}
           onClick={() => onChange?.(star)}
-          sx={{ color: star <= value ? 'primary.main' : 'action.disabled', p: 0.25 }}
+          sx={{ color: star <= value ? '#FFD700' : 'action.disabled', p: 0.25, filter: star <= value ? 'drop-shadow(0 0 1px #bfa100)' : undefined }}
           aria-label={readonly ? undefined : `Rate ${star} stars`}
         >
           {star <= value ? <StarIcon fontSize="small" /> : <StarBorderIcon fontSize="small" />}

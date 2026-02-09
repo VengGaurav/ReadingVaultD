@@ -1,17 +1,55 @@
 import { useEffect, useState } from 'react'
 import { Link as RouterLink, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
-import { Box, Typography, Button, Paper, TextField, Link } from '@mui/material'
+import remarkGfm from 'remark-gfm'
+import { Box, Typography, Button, Paper, TextField, Link, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } from '@mui/material'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import type { Review, Quote, ReviewLanguage } from '../types/database'
 import { formatDate, MOOD_OPTIONS } from '../lib/utils'
 import { StarRating } from '../components/reviews/StarRating'
 import { exportReviewAsText, downloadAsText } from '../lib/exportReview'
+import { useAlert } from '../context/AlertContext'
+import { useTextSize } from '../context/TextSizeContext'
+import { ArticleContainer } from '../components/ArticleContainer'
+// ...existing code...
+import { ReviewBox } from '../components/reviews/ReviewBox'
 
 const moodMap = Object.fromEntries(MOOD_OPTIONS.map((m) => [m.value, m.label]))
 
 export function ReviewView() {
+    // Text size context
+    const { textSize } = useTextSize()
+    // Map text size to rem/font-size
+    const fontSizeMap = {
+      small: '1rem',
+      medium: '1.13rem',
+      large: '1.35rem',
+    }
+    const lineHeightMap = {
+      small: 1.7,
+      medium: 1.88,
+      large: 2.05,
+    }
+    // Responsive scaling
+    const getFontSize = () => {
+      if (typeof window !== 'undefined' && window.innerWidth < 600) {
+        return textSize === 'large' ? '1.13rem' : textSize === 'small' ? '0.92rem' : '1rem'
+      }
+      if (typeof window !== 'undefined' && window.innerWidth < 900) {
+        return textSize === 'large' ? '1.18rem' : textSize === 'small' ? '1rem' : '1.13rem'
+      }
+      return fontSizeMap[textSize]
+    }
+    const getLineHeight = () => {
+      if (typeof window !== 'undefined' && window.innerWidth < 600) {
+        return textSize === 'large' ? 1.7 : textSize === 'small' ? 1.5 : 1.6
+      }
+      if (typeof window !== 'undefined' && window.innerWidth < 900) {
+        return textSize === 'large' ? 1.8 : textSize === 'small' ? 1.7 : 1.75
+      }
+      return lineHeightMap[textSize]
+    }
   const { id } = useParams()
   const { user } = useAuth()
   const [review, setReview] = useState<Review | null>(null)
@@ -56,6 +94,27 @@ export function ReviewView() {
   }, [review?.id, user, review?.user_id])
 
   const isOwner = user && review && review.user_id === user.id
+
+  // Delete dialog state
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const { showAlert } = useAlert()
+
+  const handleDelete = async () => {
+    if (!review || !isOwner) return
+    try {
+      const { error } = await supabase.from('reviews').delete().eq('id', review.id).eq('user_id', user.id)
+      if (error) {
+        showAlert('Error deleting review: ' + error.message, 'error')
+      } else {
+        showAlert('Review deleted successfully', 'success')
+        setDeleteOpen(false)
+        // Redirect to bookshelf after delete
+        window.location.href = '/bookshelf'
+      }
+    } catch (e: any) {
+      showAlert('Error deleting review', 'error')
+    }
+  }
 
   const addQuote = async () => {
     if (!review || !user || !newQuote.trim()) return
@@ -118,7 +177,7 @@ export function ReviewView() {
   const memoryBody = review.memory_notes
 
   return (
-    <Box component="article" sx={{ maxWidth: 720, mx: 'auto' }}>
+    <ArticleContainer style={{ paddingTop: 24, paddingBottom: 24 }}>
       <Box
         sx={{
           mb: 3,
@@ -130,23 +189,15 @@ export function ReviewView() {
         }}
       >
         <Box>
-          <Typography
-            variant="h4"
-            component="h1"
-            sx={{ fontFamily: '"Literata", Georgia, serif', fontWeight: 600 }}
-          >
-            {review.book_title}
-          </Typography>
-          <Typography variant="body1" color="text.secondary">
-            {review.author} · {review.genre}
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+          <div style={{ fontFamily: '"Literata", Georgia, serif', fontWeight: 600, fontSize: '2rem', marginBottom: 2 }}>{review.book_title}</div>
+          <div style={{ color: '#666', fontSize: '1.1rem', marginBottom: 2 }}>{review.author} · {review.genre}</div>
+          <div style={{ color: '#888', fontSize: '0.95rem', marginBottom: 2 }}>
             Written in{' '}
             {originalLang === 'english' ? 'English' : originalLang === 'hindi' ? 'Hindi' : 'Marathi'}
-          </Typography>
-          <Typography variant="caption" color="text.secondary">
+          </div>
+          <div style={{ color: '#aaa', fontSize: '0.85rem', marginBottom: 2 }}>
             Reviews are shown in the language chosen by the author.
-          </Typography>
+          </div>
           <Box sx={{ mt: 1, display: 'flex', alignItems: 'center', gap: 1 }}>
             <StarRating value={review.rating} readonly />
             {review.mood && (
@@ -169,6 +220,7 @@ export function ReviewView() {
               <Button component={RouterLink} to={`/reviews/${review.id}/edit`} variant="outlined" size="small">Edit</Button>
               <Button variant={review.is_public ? 'contained' : 'outlined'} size="small" color="primary" onClick={togglePublic}>{review.is_public ? 'Public' : 'Private'}</Button>
               <Button variant="outlined" size="small" onClick={handleExportText}>Export (txt)</Button>
+              <Button variant="outlined" size="small" color="error" onClick={() => setDeleteOpen(true)}>Delete</Button>
             </>
           )}
           {review.is_public && user && !isOwner && (
@@ -177,27 +229,41 @@ export function ReviewView() {
               <Button variant={hasBookmarked ? 'contained' : 'outlined'} size="small" color="primary" onClick={toggleBookmark}>{hasBookmarked ? 'Saved' : 'Bookmark'}</Button>
             </>
           )}
-          {review.is_public && isOwner && (
-            <Button variant="outlined" size="small" onClick={handleExportText}>Export (txt)</Button>
-          )}
         </Box>
+        {/* Delete Confirmation Dialog */}
+        <Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)}>
+          <DialogTitle>Delete Review</DialogTitle>
+          <DialogContent>
+            <DialogContentText>
+              Are you sure you want to delete this review?
+              <br />
+              <b>This action is irreversible.</b>
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setDeleteOpen(false)} color="primary">Cancel</Button>
+            <Button onClick={handleDelete} color="error" variant="contained">Delete</Button>
+          </DialogActions>
+        </Dialog>
       </Box>
-      <Box className="prose" sx={{ '& p': { mb: 1.5 }, fontSize: '1.1rem' }}>
-        <ReactMarkdown>{reviewBody}</ReactMarkdown>
-      </Box>
+      <ReviewBox
+        value={reviewBody}
+        editable={false}
+        minHeight={120}
+      />
       {memoryBody && (
         <Paper variant="outlined" sx={{ mt: 3, p: 2, borderLeft: 4, borderLeftColor: 'primary.main', bgcolor: 'action.hover' }}>
-          <Typography variant="subtitle2" color="primary.main">Personal memory</Typography>
-          <Typography variant="body2" sx={{ mt: 0.5 }}>{memoryBody}</Typography>
+          <div style={{ color: '#1976d2', fontWeight: 600, fontSize: '1.1rem', marginBottom: 8 }}>Personal memory</div>
+          <ReviewBox value={memoryBody} editable={false} minHeight={60} />
         </Paper>
       )}
       {review.life_phase_tags?.length ? (
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>Life phase: {review.life_phase_tags.join(', ')}</Typography>
+        <div style={{ color: '#888', fontSize: '0.95rem', marginTop: 8 }}>Life phase: {review.life_phase_tags.join(', ')}</div>
       ) : null}
       {review.re_read_notes && (
         <Paper variant="outlined" sx={{ mt: 2, p: 2 }}>
-          <Typography variant="subtitle2">Re-read reflection</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{review.re_read_notes}</Typography>
+          <div style={{ fontWeight: 600, fontSize: '1.1rem', marginBottom: 8 }}>Re-read reflection</div>
+          <ReviewBox value={review.re_read_notes} editable={false} minHeight={60} />
         </Paper>
       )}
       {isOwner && (
@@ -221,6 +287,6 @@ export function ReviewView() {
           <Link component={RouterLink} to="/bookshelf" color="primary">← Back to Bookshelf</Link>
         </Typography>
       )}
-    </Box>
+    </ArticleContainer>
   )
 }

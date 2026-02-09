@@ -1,4 +1,42 @@
-/* Minimal global styles – MUI CssBaseline + theme handle the rest */
+/* Review markdown forced styles */
+.review-content {
+  font-size: 1.13rem;
+  line-height: 1.88;
+  text-align: left;
+  word-break: break-word;
+  white-space: normal;
+  overflow: visible;
+  max-width: 720px;
+  margin: 0 auto 2.5rem auto;
+  padding: 0 1.5rem;
+}
+.review-content p {
+  margin-bottom: 1.25em;
+}
+.review-content strong {
+  font-weight: 700;
+  color: #222;
+}
+.review-content em {
+  font-style: italic;
+  color: #555;
+}
+.review-content blockquote {
+  border-left: 4px solid #ffe066;
+  background: #fffbe6;
+  padding-left: 1.2em;
+  margin-left: 0;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 1.5em;
+}
+.review-content ul, .review-content ol {
+  padding-left: 2em;
+  margin-bottom: 1.5em;
+}
+.review-content li {
+  margin-bottom: 0.4em;
+}/* Minimal global styles – MUI CssBaseline + theme handle the rest */
 * {
   box-sizing: border-box;
 }
@@ -10,38 +48,43 @@ body {
 }
 
 /* Prose for ReactMarkdown (reading-friendly) */
-.prose {
-  font-family: "Literata", Georgia, serif;
-  line-height: 1.7;
-  white-space: pre-wrap; /* keep line breaks & empty lines in text */
+/* Forced styles for article container (review content) */
+.article-container {
+  text-align: left;
+  word-break: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  background: transparent;
 }
-.prose p {
-  margin-bottom: 1em;
+.article-container p {
+  margin-bottom: 0.7em;
+  color: #e0e0e0;
 }
-.prose h1, .prose h2, .prose h3 {
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
+.article-container {
+  color: #e0e0e0;
 }
-.prose ul, .prose ol {
-  margin-left: 1.5em;
-  margin-bottom: 1em;
 }
-.prose blockquote {
-  border-left: 4px solid;
-  padding-left: 1em;
-  margin: 1em 0;
+.article-container strong {
+  font-weight: 700;
+  color: #222;
 }
-.prose code {
-  padding: 0.2em 0.4em;
-  border-radius: 4px;
-  font-size: 0.9em;
+.article-container em {
+  font-style: italic;
+  color: #555;
 }
-.prose pre {
-  padding: 1em;
-  border-radius: 8px;
-  overflow-x: auto;
-  margin: 1em 0;
+.article-container blockquote {
+  border-left: 4px solid #ffe066;
+  background: #fffbe6;
+  padding-left: 1.2em;
+  margin-left: 0;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 1.5em;
 }
-.prose pre code {
-  padding: 0;
+.article-container ul, .article-container ol {
+  padding-left: 2em;
+  margin-bottom: 1.5em;
+}
+.article-container li {
+  margin-bottom: 0.4em;
 }
