@@ -1,0 +1,47 @@
+/* Minimal global styles – MUI CssBaseline + theme handle the rest */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prose for ReactMarkdown (reading-friendly) */
+.prose {
+  font-family: "Literata", Georgia, serif;
+  line-height: 1.7;
+  white-space: pre-wrap; /* keep line breaks & empty lines in text */
+}
+.prose p {
+  margin-bottom: 1em;
+}
+.prose h1, .prose h2, .prose h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose ul, .prose ol {
+  margin-left: 1.5em;
+  margin-bottom: 1em;
+}
+.prose blockquote {
+  border-left: 4px solid;
+  padding-left: 1em;
+  margin: 1em 0;
+}
+.prose code {
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.prose pre {
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.prose pre code {
+  padding: 0;
+}
