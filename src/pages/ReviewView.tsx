@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link as RouterLink, useParams } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import { Box, Typography, Button, Paper, TextField, Link, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } from '@mui/material'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
@@ -10,7 +8,6 @@ import { formatDate, MOOD_OPTIONS } from '../lib/utils'
 import { StarRating } from '../components/reviews/StarRating'
 import { exportReviewAsText, downloadAsText } from '../lib/exportReview'
 import { useAlert } from '../context/AlertContext'
-import { useTextSize } from '../context/TextSizeContext'
 import { ArticleContainer } from '../components/ArticleContainer'
 // ...existing code...
 import { ReviewBox } from '../components/reviews/ReviewBox'
@@ -18,38 +15,6 @@ import { ReviewBox } from '../components/reviews/ReviewBox'
 const moodMap = Object.fromEntries(MOOD_OPTIONS.map((m) => [m.value, m.label]))
 
 export function ReviewView() {
-    // Text size context
-    const { textSize } = useTextSize()
-    // Map text size to rem/font-size
-    const fontSizeMap = {
-      small: '1rem',
-      medium: '1.13rem',
-      large: '1.35rem',
-    }
-    const lineHeightMap = {
-      small: 1.7,
-      medium: 1.88,
-      large: 2.05,
-    }
-    // Responsive scaling
-    const getFontSize = () => {
-      if (typeof window !== 'undefined' && window.innerWidth < 600) {
-        return textSize === 'large' ? '1.13rem' : textSize === 'small' ? '0.92rem' : '1rem'
-      }
-      if (typeof window !== 'undefined' && window.innerWidth < 900) {
-        return textSize === 'large' ? '1.18rem' : textSize === 'small' ? '1rem' : '1.13rem'
-      }
-      return fontSizeMap[textSize]
-    }
-    const getLineHeight = () => {
-      if (typeof window !== 'undefined' && window.innerWidth < 600) {
-        return textSize === 'large' ? 1.7 : textSize === 'small' ? 1.5 : 1.6
-      }
-      if (typeof window !== 'undefined' && window.innerWidth < 900) {
-        return textSize === 'large' ? 1.8 : textSize === 'small' ? 1.7 : 1.75
-      }
-      return lineHeightMap[textSize]
-    }
   const { id } = useParams()
   const { user } = useAuth()
   const [review, setReview] = useState<Review | null>(null)
@@ -111,7 +76,7 @@ export function ReviewView() {
         // Redirect to bookshelf after delete
         window.location.href = '/bookshelf'
       }
-    } catch (e: any) {
+    } catch {
       showAlert('Error deleting review', 'error')
     }
   }

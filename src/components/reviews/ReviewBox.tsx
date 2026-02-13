@@ -1,6 +1,6 @@
 
 
-import React from 'react';
+import React, { useEffect, useRef, useCallback } from 'react';
 import './ReviewBox.css';
 
 interface ReviewBoxProps {
@@ -22,23 +22,32 @@ export function ReviewBox({
   const dynamicStyle: React.CSSProperties = {
     minHeight,
     resize: editable ? 'vertical' : undefined,
+    overflow: 'hidden',
   };
 
+  const ref = useRef<HTMLTextAreaElement | null>(null);
+  const autoResize = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(minHeight, el.scrollHeight) + 'px';
+  }, [minHeight]);
+  useEffect(() => {
+    autoResize();
+  }, [value, autoResize]);
   if (editable) {
     return (
-      <div
+      <textarea
+        ref={ref}
         className="review-content"
-        contentEditable
-        suppressContentEditableWarning
         style={dynamicStyle}
         aria-label="Write your review"
-        tabIndex={0}
         spellCheck={true}
-        onInput={e => onChange?.((e.target as HTMLDivElement).innerText)}
-        data-placeholder={placeholder}
-      >
-        {value}
-      </div>
+        placeholder={placeholder}
+        value={value}
+        onInput={autoResize}
+        onChange={e => onChange?.(e.target.value)}
+      />
     );
   }
   return (

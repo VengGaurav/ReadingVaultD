@@ -53,7 +53,7 @@ export function Settings() {
         <Typography variant="body2" color="text.secondary">Reading reminder</Typography>
         <TextField value={reminder.text} onChange={(e) => setReminder((r) => ({ ...r, text: e.target.value }))} placeholder="e.g. Finish Chapter 5 of…" fullWidth size="small" />
         <TextField type="date" value={reminder.date} onChange={(e) => setReminder((r) => ({ ...r, date: e.target.value }))} InputLabelProps={{ shrink: true }} size="small" sx={{ maxWidth: 200 }} />
-        <Button variant="text" color="primary" size="small" onClick={() => { try { localStorage.setItem(REMINDER_KEY, JSON.stringify(reminder)) } catch {} }}>Save reminder</Button>
+        <Button variant="text" color="primary" size="small" onClick={() => { try { localStorage.setItem(REMINDER_KEY, JSON.stringify(reminder)) } catch (err) { void err } }}>Save reminder</Button>
         <Button variant="contained" color="primary" onClick={save}>{saved ? 'Saved!' : 'Save changes'}</Button>
       </Box>
     </Box>

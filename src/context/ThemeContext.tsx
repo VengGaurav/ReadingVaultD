@@ -30,14 +30,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   )
 
   useEffect(() => {
-    const applied = theme === 'system' ? getSystemTheme() : theme
-    setResolved(applied)
+    const applied = resolved
     document.documentElement.classList.toggle('dark', applied === 'dark')
     document.body.classList.toggle('dark', applied === 'dark')
     try {
       localStorage.setItem(STORAGE_KEY, theme)
-    } catch {}
-  }, [theme])
+    } catch (err) { void err }
+  }, [theme, resolved])
 
   useEffect(() => {
     if (theme !== 'system') return
@@ -47,7 +46,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return () => m.removeEventListener('change', handler)
   }, [theme])
 
-  const setTheme = (t: Theme) => setThemeState(t)
+  const setTheme = (t: Theme) => {
+    setThemeState(t)
+    const applied = t === 'system' ? getSystemTheme() : t
+    setResolved(applied)
+  }
 
   return (
     <ThemeContext.Provider value={{ theme, resolved, setTheme }}>

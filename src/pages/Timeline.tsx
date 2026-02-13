@@ -40,7 +40,7 @@ export function Timeline() {
       const key = format(startOfMonth(d), 'yyyy-MM')
       if (!acc[key]) acc[key] = []
       acc[key].push(r)
-    } catch {}
+    } catch (err) { void err }
     return acc
   }, {})
 

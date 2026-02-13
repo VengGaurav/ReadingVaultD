@@ -16,3 +16,7 @@
   overflow-wrap: anywhere;
   outline: none;
 }
+
+.review-content::placeholder {
+  color: #888;
+}

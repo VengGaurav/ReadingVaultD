@@ -33,7 +33,7 @@ export function Dashboard() {
     try {
       const key = format(startOfMonth(parseISO(r.date_finish)), 'yyyy-MM')
       acc[key] = (acc[key] || 0) + 1
-    } catch {}
+    } catch (err) { void err }
     return acc
   }, {})
   const booksThisMonth = byMonth[format(new Date(), 'yyyy-MM')] ?? 0

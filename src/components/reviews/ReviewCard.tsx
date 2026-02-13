@@ -1,6 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import { Card, CardContent, Typography, Box, Chip, Avatar } from '@mui/material'
+import { Card, CardContent, Box, Chip } from '@mui/material'
 import type { Review } from '../../types/database'
 import { formatDate, MOOD_OPTIONS } from '../../lib/utils'
 import { StarRating } from './StarRating'
@@ -81,27 +80,22 @@ export function ReviewCard({ review, showAuthor = false, excerpt = true }: Props
           </Box>
         </Box>
         <Box sx={{ mt: 1.5, mb: 1, minHeight: 60, maxWidth: 700, mx: 'auto', px: 0, py: 0 }}>
-          <pre
-            style={{
+          <Box
+            aria-label="Review preview"
+            sx={{
               fontFamily: 'monospace',
               fontSize: '1.13rem',
               lineHeight: 1.88,
-              color: '#e0e0e0',
-              margin: 0,
-              padding: 0,
-              whiteSpace: 'pre-wrap',
-              wordBreak: 'break-word',
-              overflowWrap: 'break-word',
-              background: 'none',
-              border: 'none',
-              boxShadow: 'none',
-              maxHeight: 90,
+              color: 'text.secondary',
               overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              WebkitMaskImage: 'linear-gradient(180deg, #000 60%, transparent 100%)',
+              display: '-webkit-box',
+              WebkitLineClamp: 4,
+              WebkitBoxOrient: 'vertical',
+              wordBreak: 'break-word',
             }}
-            aria-label="Review preview"
-          >{text}</pre>
+          >
+            {text}
+          </Box>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
           {excerpt && review.review_text.length > 200 && (

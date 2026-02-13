@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Box, Typography, TextField, Button, Grid, FormControl, InputLabel, Select, MenuItem, FormControlLabel, Checkbox, ToggleButtonGroup, ToggleButton } from '@mui/material'
 import { supabase } from '../lib/supabase'
@@ -63,17 +63,18 @@ export function ReviewForm() {
     }
   }
 
-  const saveDraft = (payload: ReviewInsert) => {
+  const saveDraft = useCallback((payload: ReviewInsert) => {
     try {
-      const { user_id: _u, ...rest } = payload
+      const rest = { ...payload }
+      delete (rest as Partial<ReviewInsert>).user_id
       localStorage.setItem(DRAFT_KEY, JSON.stringify(rest))
-    } catch {}
-  }
+    } catch (err) { void err }
+  }, [DRAFT_KEY])
 
   const clearDraft = () => {
     try {
       localStorage.removeItem(DRAFT_KEY)
-    } catch {}
+    } catch (err) { void err }
   }
 
   const [form, setForm] = useState<ReviewInsert>(() => {
@@ -102,16 +103,13 @@ export function ReviewForm() {
     return base
   })
 
-  useEffect(() => {
-    if (!user) return
-    setForm((f) => ({ ...f, user_id: user.id }))
-  }, [user])
+  // user_id is injected at submit time; no state update needed when user changes
 
   useEffect(() => {
     if (!isNew) return
     const t = setInterval(() => saveDraft(form), 5000)
     return () => clearInterval(t)
-  }, [form, isNew])
+  }, [form, isNew, saveDraft])
 
   useEffect(() => {
     if (!id || !user) return
@@ -242,7 +240,7 @@ export function ReviewForm() {
               <Select
                 value={form.book_language ?? 'english'}
                 label="Book language"
-                onChange={(e) => update({ book_language: e.target.value as any })}
+                onChange={(e) => update({ book_language: e.target.value as ReviewLanguage })}
               >
                 <MenuItem value="english">English</MenuItem>
                 <MenuItem value="hindi">Hindi</MenuItem>
@@ -256,7 +254,7 @@ export function ReviewForm() {
               <Select
                 value={form.review_language ?? 'english'}
                 label="Review language"
-                onChange={(e) => update({ review_language: e.target.value as any })}
+                onChange={(e) => update({ review_language: e.target.value as ReviewLanguage })}
               >
                 <MenuItem value="english">English</MenuItem>
                 <MenuItem value="hindi">Hindi</MenuItem>
