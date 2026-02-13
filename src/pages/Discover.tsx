@@ -61,7 +61,29 @@ export function Discover() {
           size="small"
           sx={{ minWidth: { xs: '100%', sm: 240 } }}
         />
-        <FormControl size="small" sx={{ minWidth: 140 }}>
+        <FormControl
+          size="small"
+          sx={(theme) => ({
+            minWidth: 140,
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '9999px',
+              backgroundColor: theme.palette.mode === 'dark' ? '#0f1224' : '#fff',
+              '& fieldset': {
+                borderColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.23)',
+              },
+              '&:hover fieldset': {
+                borderColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.4)',
+              },
+              '&.Mui-focused fieldset': {
+                borderWidth: 1,
+                borderColor: theme.palette.primary.main,
+              },
+            },
+            '& .MuiSelect-icon': {
+              color: theme.palette.text.secondary,
+            },
+          })}
+        >
           <InputLabel id="genre-label">Genre</InputLabel>
           <Select
             id="genre-select"
@@ -75,6 +97,15 @@ export function Discover() {
                   maxHeight: 280,
                   borderRadius: 1.5,
                   bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1f2135' : '#fff',
+                  boxShadow: (theme) =>
+                    theme.palette.mode === 'dark'
+                      ? '0 10px 30px rgba(0,0,0,0.5)'
+                      : '0 10px 30px rgba(0,0,0,0.1)',
+                  '& .MuiMenuItem-root': {
+                    py: 1.1,
+                    minHeight: 'auto',
+                    fontSize: 14,
+                  },
                 },
               },
               disableScrollLock: true,
@@ -86,7 +117,29 @@ export function Discover() {
             ))}
           </Select>
         </FormControl>
-        <FormControl size="small" sx={{ minWidth: 120 }}>
+        <FormControl
+          size="small"
+          sx={(theme) => ({
+            minWidth: 120,
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '9999px',
+              backgroundColor: theme.palette.mode === 'dark' ? '#0f1224' : '#fff',
+              '& fieldset': {
+                borderColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.23)',
+              },
+              '&:hover fieldset': {
+                borderColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.4)',
+              },
+              '&.Mui-focused fieldset': {
+                borderWidth: 1,
+                borderColor: theme.palette.primary.main,
+              },
+            },
+            '& .MuiSelect-icon': {
+              color: theme.palette.text.secondary,
+            },
+          })}
+        >
           <InputLabel id="rating-label">Rating</InputLabel>
           <Select
             id="rating-select"
@@ -94,6 +147,25 @@ export function Discover() {
             value={ratingFilter === '' ? '' : String(ratingFilter)}
             label="Rating"
             onChange={(e) => setRatingFilter(e.target.value === '' ? '' : Number(e.target.value))}
+            MenuProps={{
+              PaperProps: {
+                sx: {
+                  maxHeight: 280,
+                  borderRadius: 1.5,
+                  bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1f2135' : '#fff',
+                  boxShadow: (theme) =>
+                    theme.palette.mode === 'dark'
+                      ? '0 10px 30px rgba(0,0,0,0.5)'
+                      : '0 10px 30px rgba(0,0,0,0.1)',
+                  '& .MuiMenuItem-root': {
+                    py: 1.1,
+                    minHeight: 'auto',
+                    fontSize: 14,
+                  },
+                },
+              },
+              disableScrollLock: true,
+            }}
           >
             <MenuItem value="">Any</MenuItem>
             {[5, 4, 3, 2, 1].map((n) => (
