@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import type { Review, ReviewLanguage } from '../types/database'
 import { ReviewCard } from '../components/reviews/ReviewCard'
+import { GENRE_OPTIONS } from '../lib/utils'
 
 export function Discover() {
   const { user } = useAuth()
@@ -17,6 +18,7 @@ export function Discover() {
 
   useEffect(() => {
     const run = async () => {
+      setLoading(true)
       let q = supabase
         .from('reviews')
         .select('*')
@@ -36,7 +38,7 @@ export function Discover() {
     run()
   }, [search, genreFilter, ratingFilter, languageFilter])
 
-  const genres = Array.from(new Set(reviews.map((r) => r.genre))).sort()
+  const genres = Array.from(GENRE_OPTIONS)
   const languages: ReviewLanguage[] = ['english', 'hindi', 'marathi']
 
   return (
@@ -61,7 +63,21 @@ export function Discover() {
         />
         <FormControl size="small" sx={{ minWidth: 140 }}>
           <InputLabel>Genre</InputLabel>
-          <Select value={genreFilter} label="Genre" onChange={(e) => setGenreFilter(e.target.value)}>
+          <Select
+            value={genreFilter}
+            label="Genre"
+            onChange={(e) => setGenreFilter(e.target.value)}
+            MenuProps={{
+              PaperProps: {
+                sx: {
+                  maxHeight: 280,
+                  borderRadius: 1.5,
+                  bgcolor: (theme) => theme.palette.mode === 'dark' ? '#1f2135' : '#fff',
+                },
+              },
+              disableScrollLock: true,
+            }}
+          >
             <MenuItem value="">All genres</MenuItem>
             {genres.map((g) => (
               <MenuItem key={g} value={g}>{g}</MenuItem>
@@ -101,7 +117,7 @@ export function Discover() {
       ) : (
         <Grid container spacing={2} sx={{ mt: 2 }}>
           {reviews.map((r) => (
-            <Grid item xs={12} sm={6} key={r.id}>
+            <Grid item xs={12} sm={6} lg={4} key={r.id}>
               <ReviewCard review={r} showAuthor excerpt />
             </Grid>
           ))}
