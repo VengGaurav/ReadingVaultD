@@ -127,11 +127,13 @@ export function Dashboard() {
           No reviews yet. <Link component={RouterLink} to="/reviews/new" color="primary">Add your first</Link>.
         </Typography>
       ) : (
-        <Box sx={{ mt: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {reviews.slice(0, 5).map((r) => (
-            <ReviewCard key={r.id} review={r} excerpt />
+        <Grid container spacing={2} sx={{ mt: 1 }}>
+          {reviews.slice(0, 9).map((r) => (
+            <Grid item xs={12} sm={6} lg={4} key={r.id}>
+              <ReviewCard review={r} excerpt />
+            </Grid>
           ))}
-        </Box>
+        </Grid>
       )}
       {reviews.length > 5 && (
         <Link component={RouterLink} to="/bookshelf" color="primary" sx={{ display: 'inline-block', mt: 1 }}>

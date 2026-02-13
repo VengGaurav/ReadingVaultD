@@ -35,8 +35,9 @@ export function ReviewCard({ review, showAuthor = false, excerpt = true }: Props
     <Card
       variant="outlined"
       sx={{
-        maxWidth: 740,
-        margin: '24px auto',
+        height: '100%',
+        maxWidth: 'none',
+        margin: 0,
         borderRadius: 2.5,
         boxShadow: 'none',
         px: 0,

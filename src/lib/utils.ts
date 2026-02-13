@@ -95,3 +95,20 @@ export const SHELF_OPTIONS = [
   { value: 'want_to_read', label: 'Want to Read' },
   { value: 'abandoned', label: 'Abandoned' },
 ] as const
+
+export const GENRE_OPTIONS = [
+  'Fiction',
+  'Science Fiction',
+  'Fantasy',
+  'Romance',
+  'Mystery',
+  'Self-Help',
+  'Biography',
+  'History',
+  'Business',
+  'Psychology',
+  'Literary Fiction',
+  'Horror',
+  'Young Adult',
+  'Nonfiction',
+] as const

@@ -1,7 +1,14 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import { Box, Typography, Button, Card, CardContent, Grid } from '@mui/material'
+import { useEffect } from 'react'
+import { useAuth } from '../context/AuthContext'
 
 export function Home() {
+  const navigate = useNavigate()
+  const { user } = useAuth()
+  useEffect(() => {
+    if (user) navigate('/dashboard', { replace: true })
+  }, [user, navigate])
   return (
     <Box sx={{ py: { xs: 4, sm: 6 }, textAlign: 'center', maxWidth: 640, mx: 'auto' }}>
       <Typography variant="h3" component="h1" sx={{ fontFamily: '"Literata", Georgia, serif', fontWeight: 600, lineHeight: 1.25 }}>

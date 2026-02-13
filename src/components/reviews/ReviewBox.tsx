@@ -35,6 +35,38 @@ export function ReviewBox({
   useEffect(() => {
     autoResize();
   }, [value, autoResize]);
+  const wrapSelection = useCallback((tokenStart: string, tokenEnd: string) => {
+    const el = ref.current;
+    if (!el || !onChange) return;
+    const { selectionStart, selectionEnd } = el;
+    const hasSelection = selectionEnd > selectionStart;
+    const before = value.slice(0, selectionStart);
+    const selected = value.slice(selectionStart, selectionEnd);
+    const after = value.slice(selectionEnd);
+    const next = hasSelection ? before + tokenStart + selected + tokenEnd + after : before + tokenStart + tokenEnd + after;
+    const caretPos = hasSelection ? selectionStart + tokenStart.length + selected.length + tokenEnd.length : selectionStart + tokenStart.length;
+    onChange(next);
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(caretPos, caretPos);
+      autoResize();
+    });
+  }, [value, onChange, autoResize]);
+  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const meta = e.ctrlKey || e.metaKey;
+    if (!meta) return;
+    const k = e.key.toLowerCase();
+    if (k === 'b') {
+      e.preventDefault();
+      wrapSelection('**', '**');
+    } else if (k === 'i') {
+      e.preventDefault();
+      wrapSelection('*', '*');
+    } else if (k === 'h') {
+      e.preventDefault();
+      wrapSelection('==', '==');
+    }
+  }, [wrapSelection]);
   if (editable) {
     return (
       <textarea
@@ -47,6 +79,7 @@ export function ReviewBox({
         value={value}
         onInput={autoResize}
         onChange={e => onChange?.(e.target.value)}
+        onKeyDown={handleKeyDown}
       />
     );
   }

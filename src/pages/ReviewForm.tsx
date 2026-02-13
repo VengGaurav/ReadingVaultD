@@ -4,7 +4,7 @@ import { Box, Typography, TextField, Button, Grid, FormControl, InputLabel, Sele
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { useAlert } from '../context/AlertContext'
-import { suggestGenre, MOOD_OPTIONS, LIFE_PHASE_OPTIONS, SHELF_OPTIONS } from '../lib/utils'
+import { suggestGenre, MOOD_OPTIONS, LIFE_PHASE_OPTIONS, SHELF_OPTIONS, GENRE_OPTIONS } from '../lib/utils'
 import { MarkdownEditor } from '../components/reviews/MarkdownEditor'
 import { StarRating } from '../components/reviews/StarRating'
 import type { ReviewInsert, ReviewUpdate, ReviewLanguage } from '../types/database'
@@ -230,14 +230,29 @@ export function ReviewForm() {
           </Grid>
         </Grid>
         <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-          <TextField label="Genre" value={form.genre} onChange={(e) => update({ genre: e.target.value })} sx={{ flex: 1, minWidth: 160 }} />
+          <FormControl fullWidth size="small" sx={{ flex: 1, minWidth: 160 }}>
+            <InputLabel id="genre-form-label">Genre</InputLabel>
+            <Select
+              id="genre-form-select"
+              labelId="genre-form-label"
+              value={form.genre}
+              label="Genre"
+              onChange={(e) => update({ genre: e.target.value as string })}
+            >
+              {GENRE_OPTIONS.map((g) => (
+                <MenuItem key={g} value={g}>{g}</MenuItem>
+              ))}
+            </Select>
+          </FormControl>
           <Button type="button" variant="outlined" color="primary" onClick={suggestGenreFromForm} sx={{ textTransform: 'none' }}>Suggest genre</Button>
         </Box>
         <Grid container spacing={2}>
           <Grid item xs={12} sm={6}>
             <FormControl fullWidth size="small">
-              <InputLabel>Book language</InputLabel>
+              <InputLabel id="book-language-label">Book language</InputLabel>
               <Select
+                id="book-language-select"
+                labelId="book-language-label"
                 value={form.book_language ?? 'english'}
                 label="Book language"
                 onChange={(e) => update({ book_language: e.target.value as ReviewLanguage })}
@@ -250,8 +265,10 @@ export function ReviewForm() {
           </Grid>
           <Grid item xs={12} sm={6}>
             <FormControl fullWidth size="small">
-              <InputLabel>Review language</InputLabel>
+              <InputLabel id="review-language-label">Review language</InputLabel>
               <Select
+                id="review-language-select"
+                labelId="review-language-label"
                 value={form.review_language ?? 'english'}
                 label="Review language"
                 onChange={(e) => update({ review_language: e.target.value as ReviewLanguage })}
@@ -312,8 +329,14 @@ export function ReviewForm() {
           </ToggleButtonGroup>
         </Box>
         <FormControl fullWidth size="small">
-          <InputLabel>Bookshelf</InputLabel>
-          <Select value={form.shelf_status} label="Bookshelf" onChange={(e) => update({ shelf_status: e.target.value as ReviewInsert['shelf_status'] })}>
+          <InputLabel id="bookshelf-label">Bookshelf</InputLabel>
+          <Select
+            id="bookshelf-select"
+            labelId="bookshelf-label"
+            value={form.shelf_status}
+            label="Bookshelf"
+            onChange={(e) => update({ shelf_status: e.target.value as ReviewInsert['shelf_status'] })}
+          >
             {SHELF_OPTIONS.map((o) => (
               <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
             ))}

@@ -75,8 +75,14 @@ export function Timeline() {
 
       <Box sx={{ mt: 2, display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'flex-start' }}>
         <FormControl size="small" sx={{ minWidth: 160 }}>
-          <InputLabel>Year / Month</InputLabel>
-          <Select value={yearMonth ?? ''} label="Year / Month" onChange={(e) => setYearMonth(e.target.value || null)}>
+          <InputLabel id="year-month-label">Year / Month</InputLabel>
+          <Select
+            id="year-month-select"
+            labelId="year-month-label"
+            value={yearMonth ?? ''}
+            label="Year / Month"
+            onChange={(e) => setYearMonth(e.target.value || null)}
+          >
             <MenuItem value="">All</MenuItem>
             {Object.keys(byYearMonth)
               .sort((a, b) => b.localeCompare(a))
@@ -97,8 +103,14 @@ export function Timeline() {
           </ButtonGroup>
         </Box>
         <FormControl size="small" sx={{ minWidth: 140 }}>
-          <InputLabel>Life phase</InputLabel>
-          <Select value={lifePhase ?? ''} label="Life phase" onChange={(e) => setLifePhase(e.target.value || null)}>
+          <InputLabel id="life-phase-label">Life phase</InputLabel>
+          <Select
+            id="life-phase-select"
+            labelId="life-phase-label"
+            value={lifePhase ?? ''}
+            label="Life phase"
+            onChange={(e) => setLifePhase(e.target.value || null)}
+          >
             <MenuItem value="">All</MenuItem>
             {LIFE_PHASE_OPTIONS.map((tag) => (
               <MenuItem key={tag} value={tag}>{tag}</MenuItem>

@@ -66,16 +66,17 @@ export function ReviewContent({ value, minHeight, boxed = false }: { value: stri
       >
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
-          skipHtml={true}
+          skipHtml={false}
           components={{
             p: (props) => <p style={{ marginBottom: '0.7em', maxWidth: '100%', overflowWrap: 'break-word' }} {...props} />,
             strong: (props) => <strong style={{ fontWeight: 700, color: '#fff' }} {...props} />,
             em: (props) => <em style={{ fontStyle: 'italic', color: '#ffe066' }} {...props} />,
             blockquote: (props) => <blockquote style={{ borderLeft: '4px solid #ffe066', background: '#23243a', paddingLeft: '1.2em', marginLeft: 0, color: '#ffe066', fontStyle: 'italic', marginBottom: '1.5em', maxWidth: '100%', overflowWrap: 'break-word' }} {...props} />,
             li: (props) => <li style={{ maxWidth: '100%', overflowWrap: 'break-word' }} {...props} />,
+            mark: (props) => <mark style={{ backgroundColor: '#ffe066', color: '#000', padding: '0 2px', borderRadius: 2 }} {...props} />,
           }}
         >
-          {value}
+          {value.replace(/==([^=]+)==/g, '<mark>$1</mark>')}
         </ReactMarkdown>
       </div>
     </div>

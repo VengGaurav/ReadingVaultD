@@ -62,8 +62,10 @@ export function Discover() {
           sx={{ minWidth: { xs: '100%', sm: 240 } }}
         />
         <FormControl size="small" sx={{ minWidth: 140 }}>
-          <InputLabel>Genre</InputLabel>
+          <InputLabel id="genre-label">Genre</InputLabel>
           <Select
+            id="genre-select"
+            labelId="genre-label"
             value={genreFilter}
             label="Genre"
             onChange={(e) => setGenreFilter(e.target.value)}
@@ -85,8 +87,14 @@ export function Discover() {
           </Select>
         </FormControl>
         <FormControl size="small" sx={{ minWidth: 120 }}>
-          <InputLabel>Rating</InputLabel>
-          <Select value={ratingFilter === '' ? '' : String(ratingFilter)} label="Rating" onChange={(e) => setRatingFilter(e.target.value === '' ? '' : Number(e.target.value))}>
+          <InputLabel id="rating-label">Rating</InputLabel>
+          <Select
+            id="rating-select"
+            labelId="rating-label"
+            value={ratingFilter === '' ? '' : String(ratingFilter)}
+            label="Rating"
+            onChange={(e) => setRatingFilter(e.target.value === '' ? '' : Number(e.target.value))}
+          >
             <MenuItem value="">Any</MenuItem>
             {[5, 4, 3, 2, 1].map((n) => (
               <MenuItem key={n} value={n}>{n} ★</MenuItem>
@@ -94,8 +102,10 @@ export function Discover() {
           </Select>
         </FormControl>
         <FormControl size="small" sx={{ minWidth: 150 }}>
-          <InputLabel>Language</InputLabel>
+          <InputLabel id="language-label">Language</InputLabel>
           <Select
+            id="language-select"
+            labelId="language-label"
             value={languageFilter || ''}
             label="Language"
             onChange={(e) => setLanguageFilter(e.target.value === '' ? '' : (e.target.value as ReviewLanguage))}

@@ -34,6 +34,7 @@ export function ReviewRenderer({ value, minHeight, boxed = false, fontFamily = '
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        skipHtml={false}
         components={{
           p: (props) => <p style={{margin: '0 0 1.2em 0', lineHeight, fontSize, fontFamily, color}} {...props} />,
           strong: (props) => <strong style={{fontWeight: 700, color}} {...props} />,
@@ -43,9 +44,10 @@ export function ReviewRenderer({ value, minHeight, boxed = false, fontFamily = '
           ol: (props) => <ol style={{margin: '0 0 1.2em 1.2em', padding: 0, fontSize, fontFamily, color}} {...props} />,
           li: (props) => <li style={{marginBottom: 4, lineHeight}} {...props} />,
           br: () => <br />,
+          mark: (props) => <mark style={{ backgroundColor: '#ffe066', color: '#000', padding: '0 2px', borderRadius: 2 }} {...props} />,
         }}
       >
-        {value}
+        {value.replace(/==([^=]+)==/g, '<mark>$1</mark>')}
       </ReactMarkdown>
     </article>
   )
